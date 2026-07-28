@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Witch Hunts &amp; Witch Trials — Response Plan Sort</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17130f;
+    --ink-soft:#2a2218;
+    --parchment:#ece1c8;
+    --parchment-dim:#ddcfa8;
+    --parchment-deep:#c9b98a;
+    --burgundy:#7a2333;
+    --burgundy-deep:#5a1826;
+    --gold:#a97c22;
+    --gold-bright:#c9962e;
+    --sage:#5c6e4f;
+    --sage-deep:#43502f;
+    --slate:#3f5266;
+    --paper-shadow: 0 3px 0 rgba(0,0,0,.15), 0 10px 18px -8px rgba(0,0,0,.55);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at 20% -10%, #241d16 0%, transparent 55%),
+      radial-gradient(ellipse at 90% 110%, #201a12 0%, transparent 50%),
+      var(--ink);
+    color:var(--parchment);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    padding-bottom:80px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 60px;}
+
+  header.hero{
+    text-align:center;
+    padding:30px 10px 26px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'IM Fell English SC',serif;
+    letter-spacing:.16em;
+    font-size:12.5px;
+    color:var(--gold-bright);
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:'EB Garamond',serif;
+    font-weight:700;
+    font-size:clamp(30px,4.6vw,50px);
+    margin:0 0 8px;
+    color:var(--parchment);
+    letter-spacing:.01em;
+  }
+  h1 em{ color:var(--gold-bright); font-style:italic; }
+  .sub{
+    font-size:15px;
+    color:#c8bda2;
+    max-width:640px;
+    margin:0 auto;
+    line-height:1.55;
+  }
+  .divider{
+    width:120px;height:2px;margin:20px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+
+  /* --- controls --- */
+  .controls{
+    background:rgba(236,225,200,.05);
+    border:1px solid rgba(201,150,46,.25);
+    border-radius:10px;
+    padding:18px 20px;
+    margin:20px 0 8px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .qpicks{display:flex;flex-wrap:wrap;gap:10px;}
+  .qpick{
+    display:flex;align-items:center;gap:8px;
+    background:rgba(0,0,0,.2);
+    border:1px solid rgba(201,150,46,.3);
+    padding:8px 14px 8px 10px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:13.5px;
+    user-select:none;
+    transition:.15s;
+  }
+  .qpick:hover{border-color:var(--gold-bright);}
+  .qpick.on{background:rgba(169,124,34,.22);border-color:var(--gold-bright);}
+  .qpick input{accent-color:var(--gold-bright);width:15px;height:15px;}
+  .qpick .lens-tag{
+    font-family:'IM Fell English SC',serif;
+    font-size:10px;letter-spacing:.06em;color:#8f8365;
+  }
+
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;}
+  button.action{
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.02em;
+    border:none;
+    border-radius:7px;
+    padding:11px 18px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .btn-check{background:var(--sage);color:#eef0e6;}
+  .btn-check:hover{background:var(--sage-deep);}
+  .btn-reset{background:transparent;color:var(--parchment);border:1px solid rgba(236,225,200,.35);}
+  .btn-reset:hover{border-color:var(--gold-bright);color:var(--gold-bright);}
+  .btn-exemplar{background:var(--burgundy);color:#f5e6e6;}
+  .btn-exemplar:hover{background:var(--burgundy-deep);}
+
+  .scoreboard{
+    font-size:13px;color:#c8bda2;
+    display:flex;align-items:center;gap:8px;
+  }
+  .scoreboard b{color:var(--gold-bright);font-size:15px;}
+
+  /* --- layout: columns of question plans + card pool --- */
+  .board{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:26px;
+    margin-top:22px;
+  }
+  .qcolumns{
+    display:grid;
+    gap:20px;
+  }
+  .qcol{
+    background:linear-gradient(180deg,#211a12,#191410);
+    border:1px solid rgba(201,150,46,.22);
+    border-radius:12px;
+    padding:18px 16px 20px;
+  }
+  .qcol h2{
+    font-family:'EB Garamond',serif;
+    font-size:19px;
+    font-weight:700;
+    color:var(--parchment);
+    margin:0 0 4px;
+    line-height:1.3;
+  }
+  .qcol .debate-badge{
+    display:inline-block;
+    font-family:'IM Fell English SC',serif;
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink);
+    background:var(--gold-bright);
+    padding:3px 9px;
+    border-radius:20px;
+    margin-bottom:10px;
+  }
+
+  .slot{
+    background:rgba(236,225,200,.04);
+    border:1.5px dashed rgba(236,225,200,.28);
+    border-radius:8px;
+    padding:10px 12px;
+    margin-bottom:8px;
+    min-height:44px;
+    font-size:13.5px;
+    line-height:1.5;
+    color:#a89a78;
+    position:relative;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .slot:hover{border-color:var(--gold-bright);}
+  .slot .slot-label{
+    font-family:'IM Fell English SC',serif;
+    font-size:10px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    display:block;
+    margin-bottom:3px;
+  }
+  .slot.filled{
+    color:var(--ink-soft);
+    background:var(--parchment);
+    border-style:solid;
+    border-color:var(--parchment-deep);
+  }
+  .slot.filled .slot-label{color:var(--burgundy);}
+  .slot.correct{border-color:var(--sage);box-shadow:0 0 0 2px rgba(92,110,79,.35);}
+  .slot.incorrect{border-color:var(--burgundy);box-shadow:0 0 0 2px rgba(122,35,51,.35);}
+
+  .thesis-slot{border-color:rgba(169,124,34,.5);}
+  .thesis-slot .slot-label{color:var(--gold-bright);}
+  .para-block{
+    border-top:1px solid rgba(201,150,46,.18);
+    margin-top:12px;
+    padding-top:10px;
+  }
+  .para-block h3{
+    font-family:'Inter',sans-serif;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#8f8365;
+    margin:0 0 8px;
+    display:flex;align-items:center;gap:7px;
+  }
+  .lens-chip{
+    background:rgba(63,82,102,.35);
+    color:#b9c8d6;
+    border:1px solid rgba(63,82,102,.7);
+    border-radius:4px;
+    padding:1px 7px;
+    font-size:10px;
+    letter-spacing:.05em;
+  }
+
+  /* --- card pool --- */
+  .pool-title{
+    font-family:'IM Fell English SC',serif;
+    letter-spacing:.1em;
+    font-size:13px;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    margin:0 0 12px;
+    text-align:center;
+  }
+  .pool{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:center;
+    padding:10px 6px 4px;
+  }
+  .card{
+    background:var(--parchment);
+    color:var(--ink-soft);
+    width:225px;
+    min-height:88px;
+    padding:11px 12px 10px;
+    border-radius:3px;
+    font-size:12.6px;
+    line-height:1.45;
+    cursor:pointer;
+    box-shadow:var(--paper-shadow);
+    transform:rotate(var(--rot,0deg));
+    border-left:5px solid var(--tag,#999);
+    transition:transform .12s, box-shadow .12s, opacity .2s;
+    position:relative;
+  }
+  .card:before{
+    content:attr(data-tag);
+    font-family:'IM Fell English SC',serif;
+    font-size:9.5px;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    color:var(--tag,#999);
+    display:block;
+    margin-bottom:4px;
+  }
+  .card:hover{transform:rotate(0deg) translateY(-3px);box-shadow:0 6px 0 rgba(0,0,0,.12),0 16px 24px -10px rgba(0,0,0,.6);}
+  .card.selected{outline:3px solid var(--gold-bright);transform:rotate(0deg) translateY(-4px) scale(1.03);z-index:5;}
+  .card.used{opacity:0;pointer-events:none;transform:scale(.85);position:absolute;}
+
+  .card[data-type="thesis"]{--tag:#17130f;border-left-color:#17130f;}
+  .card[data-type="point"]{--tag:var(--gold);}
+  .card[data-type="evidence"]{--tag:var(--burgundy);}
+  .card[data-type="explain"]{--tag:var(--sage-deep);}
+  .card[data-type="link"]{--tag:var(--slate);}
+  .card[data-type="conclusion"]{--tag:#5a1826;border-left-color:#5a1826;}
+
+  .legend{
+    display:flex;flex-wrap:wrap;gap:14px;justify-content:center;
+    margin:6px 0 18px;font-size:11.5px;color:#b9ac8c;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+  .legend i{width:10px;height:10px;border-radius:2px;display:inline-block;}
+
+  /* --- exemplar modal --- */
+  .modal-backdrop{
+    display:none;
+    position:fixed;inset:0;
+    background:rgba(10,8,6,.78);
+    z-index:50;
+    align-items:flex-start;
+    justify-content:center;
+    padding:40px 16px;
+    overflow-y:auto;
+  }
+  .modal-backdrop.open{display:flex;}
+  .modal{
+    background:var(--parchment);
+    color:var(--ink-soft);
+    max-width:680px;
+    width:100%;
+    border-radius:10px;
+    padding:30px 28px 26px;
+    box-shadow:0 30px 60px rgba(0,0,0,.5);
+    position:relative;
+  }
+  .modal h3{
+    font-family:'EB Garamond',serif;
+    font-size:22px;margin:0 0 4px;color:var(--burgundy-deep);
+  }
+  .modal .modal-sub{font-size:12.5px;color:#7a6f52;margin-bottom:16px;}
+  .modal-close{
+    position:absolute;top:14px;right:16px;
+    background:none;border:none;font-size:22px;cursor:pointer;color:#7a6f52;
+  }
+  .exemplar-text{font-size:15px;line-height:1.75;}
+  .exemplar-text mark{
+    padding:1px 3px;border-radius:3px;font-weight:600;
+    box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  .m-point{background:rgba(169,124,34,.28);}
+  .m-evidence{background:rgba(122,35,51,.18);}
+  .m-explain{background:rgba(92,110,79,.28);}
+  .m-link{background:rgba(63,82,102,.24);}
+  .exemplar-key{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:11.5px;color:#5a5138;border-top:1px solid var(--parchment-deep);padding-top:14px;}
+  .exemplar-key span{display:flex;align-items:center;gap:6px;}
+  .exemplar-key i{width:12px;height:12px;border-radius:2px;}
+
+  @media (min-width:900px){
+    .qcolumns{grid-template-columns:repeat(auto-fit, minmax(320px,1fr));}
+  }
+  @media (max-width:560px){
+    .card{width:44vw;min-width:150px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Constructing History — Case Studies</div>
+    <h1>Witch Hunts &amp; Witch Trials<br><em>Response Plan Sort</em></h1>
+    <p class="sub">Tap a card, then tap the box it belongs in. Tick one question for straightforward practice, or tick two or more to mix questions together — cards from every ticked question get shuffled into one pool, so you have to work out which question <em>and</em> which part of the paragraph each card belongs to before placing it.</p>
+    <div class="divider"></div>
+  </header>
+
+  <div class="controls">
+    <div class="qpicks" id="qpicks"></div>
+    <div class="btnrow">
+      <button class="action btn-exemplar" id="btnExemplar">Show a model answer</button>
+      <button class="action btn-check" id="btnCheck">Check answers</button>
+      <button class="action btn-reset" id="btnReset">Shuffle / reset</button>
+    </div>
+  </div>
+
+  <div class="scoreboard" id="scoreboard"></div>
+
+  <div class="legend">
+    <span><i style="background:var(--gold)"></i>Point</span>
+    <span><i style="background:var(--burgundy)"></i>Evidence (source / historian)</span>
+    <span><i style="background:var(--sage-deep)"></i>Explain</span>
+    <span><i style="background:var(--slate)"></i>Link back to question</span>
+    <span><i style="background:#17130f"></i>Thesis / Conclusion</span>
+  </div>
+
+  <div class="board">
+    <div class="qcolumns" id="qcolumns"></div>
+    <div>
+      <p class="pool-title">Card pool — tap a card, then tap its box above</p>
+      <div class="pool" id="pool"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <h3>Model paragraph — how a Band 6 response actually reads</h3>
+    <p class="modal-sub">Q1 · Paragraph 1 (Context) — annotated so you can see how Point / Evidence / Explain / Link fit together in real prose, not just as separate boxes.</p>
+    <p class="exemplar-text">
+      <mark class="m-point">Writing in the aftermath of the ideological violence of the mid-twentieth century, historians such as Hugh Trevor-Roper located the origins of witch persecution in the elite intellectual culture of Reformation-era Europe, rather than in popular superstition.</mark>
+      <mark class="m-evidence">In <em>The European Witch-Craze of the Sixteenth and Seventeenth Centuries</em>, Trevor-Roper argued that the religious fracturing of Christendom after the Reformation intensified demonological thinking among the educated elite, who then drove persecution downward through the legal and clerical apparatus of the state.</mark>
+      <mark class="m-explain">This interpretation reflects Trevor-Roper's own historical moment: writing with the recent memory of ideologically-driven mass violence still close, an explanation rooted in the destructive power of elite ideas was more intellectually and morally legible to his mid-century readership than one centred on ordinary village life.</mark>
+      <mark class="m-link">The origins of witch persecution were therefore constructed, in this instance, as much by Trevor-Roper's own Cold War-era preoccupation with ideology as by the primary evidence of the trials themselves — directly supporting the extent to which context has shaped this historiography.</mark>
+    </p>
+    <div class="exemplar-key">
+      <span><i style="background:rgba(169,124,34,.6)"></i>Point — answers the question directly</span>
+      <span><i style="background:rgba(122,35,51,.4)"></i>Evidence — named historian, named work, specific detail</span>
+      <span><i style="background:rgba(92,110,79,.6)"></i>Explain — unpacks WHY, using the lens (context/method/purpose)</span>
+      <span><i style="background:rgba(63,82,102,.5)"></i>Link — returns explicitly to the question's wording</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    id:'q1',
+    label:'To what extent has the historiography of witch hunts been shaped by the context in which historians were writing?',
+    debate:'Origins, causes & nature of witch hunts',
+    thesis:'The historiography of witch hunts has been profoundly shaped by the political, religious and intellectual context of each historian\u2019s own era, though the surviving trial evidence itself has placed real limits on how far interpretation could be reshaped.',
+    paragraphs:[
+      { lens:'Context',
+        point:'Writing in the aftermath of European totalitarianism, mid-twentieth-century historians such as Hugh Trevor-Roper located the origins of witch persecution in the elite intellectual culture of Reformation-era Europe.',
+        evidence:'Trevor-Roper\u2019s The European Witch-Craze argued that the religious fracturing of Christendom after the Reformation intensified demonological thinking among the educated elite who then drove persecution.',
+        explain:'This reflects Trevor-Roper\u2019s own historical moment, in which the recent memory of ideologically-driven mass violence made an explanation rooted in the power of elite ideas more intellectually legible to his readership.',
+        link:'The origins of persecution were therefore constructed, in this instance, as much by Trevor-Roper\u2019s Cold War-era concern with ideology as by the primary evidence itself.' },
+      { lens:'Methodology',
+        point:'In contrast, the rise of social history and access to local court archives shifted explanation away from elite ideas and toward village-level social tension.',
+        evidence:'Alan Macfarlane\u2019s study of Essex, using quantitative analysis of local prosecution records, argued accusations originated in specific breakdowns of neighbourly obligation.',
+        explain:'This shift was driven by a change in available method \u2014 growing accessibility of local archives in the 1960s\u201370s enabled a micro-historical approach Trevor-Roper\u2019s intellectual history could not employ.',
+        link:'This shows the origins of persecution have been reconstructed differently not simply through ideology, but because new methodologies revealed a different scale of evidence.' },
+      { lens:'Purpose',
+        point:'More recent historians writing with an interdisciplinary purpose have sought to synthesise rather than replace these earlier approaches.',
+        evidence:'Robin Briggs\u2019 Witches and Neighbours explicitly resists single-factor explanations, purposefully integrating psychological, social and religious causes to capture regional variation.',
+        explain:'Briggs\u2019 stated purpose \u2014 to avoid the reductiveness he associates with his predecessors \u2014 reveals how the aim of historical writing, not only new evidence, has reshaped explanation.',
+        link:'This confirms that context extends beyond political era to include the evolving purpose historians bring to explaining the origins of persecution.' }
+    ],
+    conclusion:'While each generation\u2019s context \u2014 political, methodological and purposive \u2014 has visibly shaped explanations for the origins of witch persecution, the underlying trial evidence has consistently disciplined how far interpretation can diverge, meaning context shapes emphasis rather than invents the past from nothing.'
+  },
+  {
+    id:'q2',
+    label:'Evaluate the extent to which gender has been central to historical explanations of witch persecution.',
+    debate:'Gender and persecution',
+    thesis:'Gender has been central to historical explanations of witch persecution, though historians disagree sharply over whether it was the primary cause or one factor among several regionally variable causes.',
+    paragraphs:[
+      { lens:'Context',
+        point:'The emergence of feminist historical writing in the 1970s and 1980s placed gender at the very centre of explanations for witch persecution.',
+        evidence:'Christina Larner\u2019s work on Scottish witch-hunting and Carol Karlsen\u2019s The Devil in the Shape of a Woman both argued persecution disciplined women who threatened patriarchal norms around property and independence.',
+        explain:'This scholarship emerged directly from a context in which historians were newly asking structural questions about women, moving gender from background detail to central explanatory category.',
+        link:'This confirms gender\u2019s centrality was itself a product of the context in which these historians wrote, not simply a discovery waiting in the sources.' },
+      { lens:'Methodology',
+        point:'Later historians used psychohistorical and cultural methodologies to deepen the gendered explanation rather than simply repeat it.',
+        evidence:'Lyndal Roper\u2019s psychoanalytic reading of German trial confessions examined fantasies around fertility, motherhood and the body to explain why women specifically were imagined as witches.',
+        explain:'Roper\u2019s method \u2014 close psychological reading of confessions rather than statistical analysis \u2014 reveals how methodology, not only context, determines how gender is explained.',
+        link:'This shows the depth of gender\u2019s centrality in the historiography depends on the analytical tools each historian applies to the same evidence.' },
+      { lens:'Sources',
+        point:'However, historians using comparative regional sources have used the same evidence to challenge how central gender truly was.',
+        evidence:'Brian Levack points to regions such as Iceland, Estonia and parts of the Holy Roman Empire, where a majority of the accused were male, complicating any universal gendered explanation.',
+        explain:'Drawing on comparative legal-source evidence rather than the more heavily studied Western European cases, this demonstrates that regional variation in the source base limits how far a gendered explanation can be generalised.',
+        link:'This suggests gender\u2019s centrality, while significant, cannot be evaluated as absolute \u2014 the regional sources available shape how far this explanation extends.' }
+    ],
+    conclusion:'Gender has been consistently significant, but the extent to which historians centre it has depended on their generational context, their chosen methodology, and the regional sources they draw upon, meaning it is best understood as a major but not universal explanatory factor.'
+  },
+  {
+    id:'q3',
+    label:'Assess the extent to which new forms of evidence have reshaped debate about the decline of witch persecution.',
+    debate:'The decline of witch hunts/trials',
+    thesis:'New forms of evidence \u2014 particularly quantitative legal records \u2014 have substantially reshaped debate about the decline of witch persecution, shifting explanation away from intellectual change and toward institutional and legal change.',
+    paragraphs:[
+      { lens:'Sources',
+        point:'Access to systematic court and appeals records has reshaped the debate by allowing historians to date the decline in prosecutions more precisely than intellectual histories previously could.',
+        evidence:'Brian Levack\u2019s comparative use of legal records across multiple European jurisdictions shows prosecutions declining before Enlightenment ideas had spread widely, particularly where higher courts imposed stricter evidentiary standards.',
+        explain:'This new source base \u2014 systematic legal records rather than philosophical treatises \u2014 directly challenged the older assumption that rationalism alone ended the hunts.',
+        link:'This demonstrates that new evidence has reshaped not just the detail but the fundamental causal explanation for the decline of persecution.' },
+      { lens:'Methodology',
+        point:'This shift in evidence has been accompanied by a shift in methodology, from single-region case studies to systematic cross-jurisdictional comparison.',
+        evidence:'Levack\u2019s comparative method, tracking prosecution rates across dozens of jurisdictions, enabled the identification of a general pattern \u2014 the centralisation of judicial appeal processes \u2014 a single local study could not reveal.',
+        explain:'Without this comparative methodology, applied to a growing body of catalogued court records, the legal-institutional explanation for decline could not have been established with confidence.',
+        link:'This shows methodology and evidence advancing together to reshape how the decline of persecution is now explained.' },
+      { lens:'Context',
+        point:'Nonetheless, the intellectual/Enlightenment explanation has not been abandoned, reflecting the ongoing influence of the context in which it was first constructed.',
+        evidence:'Earlier historians\u2019 emphasis on rationalism and scientific scepticism remains present in popular and some scholarly accounts of decline, even as legal-record evidence complicates its timing.',
+        explain:'This persistence shows that older interpretations, once embedded in the wider cultural understanding of the \u201cEnlightenment\u201d, are not simply displaced by new evidence but must actively compete with it.',
+        link:'This qualifies the extent of change \u2014 new evidence has reshaped the debate significantly, but has not fully displaced the older, contextually-embedded explanation.' }
+    ],
+    conclusion:'New legal-record evidence, combined with comparative methodology, has substantially reshaped debate about the decline of witch persecution by establishing an institutional explanation that precedes Enlightenment rationalism \u2014 though the older intellectual explanation persists as a resilient competing narrative.'
+  }
+];
+
+// ---------- build question pickers ----------
+const qpicksEl = document.getElementById('qpicks');
+QUESTIONS.forEach((q,i)=>{
+  const label = document.createElement('label');
+  label.className = 'qpick' + (i===0 ? ' on':'');
+  label.innerHTML = `<input type="checkbox" data-qid="${q.id}" ${i===0?'checked':''}>
+    <span>Q${i+1} <span class="lens-tag">&middot; ${q.debate}</span></span>`;
+  qpicksEl.appendChild(label);
+});
+
+let state = { selected:null, placements:{} }; // placements[cardId] = slotId
+
+function activeQuestionIds(){
+  return Array.from(document.querySelectorAll('#qpicks input:checked')).map(el=>el.dataset.qid);
+}
+
+function buildSlotId(qid, part){ return qid+'::'+part; } // part e.g. thesis, p0-point, conclusion
+
+function render(){
+  const activeIds = activeQuestionIds();
+  document.querySelectorAll('.qpick').forEach(el=>{
+    const cb = el.querySelector('input');
+    el.classList.toggle('on', cb.checked);
+  });
+
+  const qcols = document.getElementById('qcolumns');
+  qcols.innerHTML='';
+  const cardDefs = [];
+
+  QUESTIONS.filter(q=>activeIds.includes(q.id)).forEach((q,qi)=>{
+    const col = document.createElement('div');
+    col.className='qcol';
+    let html = `<div class="debate-badge">${q.debate}</div><h2>${activeIds.length>1?('Q'+(QUESTIONS.indexOf(q)+1)+' — '):''}${q.label}</h2>`;
+    html += slotHTML(buildSlotId(q.id,'thesis'),'Thesis / judgement','thesis-slot');
+    cardDefs.push({id:buildSlotId(q.id,'thesis')+'::card', qid:q.id, slotId:buildSlotId(q.id,'thesis'), type:'thesis', text:q.thesis});
+
+    q.paragraphs.forEach((p,pi)=>{
+      html += `<div class="para-block"><h3>Paragraph ${pi+1} <span class="lens-chip">${p.lens}</span></h3>`;
+      ['point','evidence','explain','link'].forEach(part=>{
+        const sid = buildSlotId(q.id,'p'+pi+'-'+part);
+        html += slotHTML(sid, part.charAt(0).toUpperCase()+part.slice(1));
+        cardDefs.push({id:sid+'::card', qid:q.id, slotId:sid, type:part, text:p[part]});
+      });
+      html += `</div>`;
+    });
+
+    html += `<div class="para-block">`;
+    html += slotHTML(buildSlotId(q.id,'conclusion'),'Conclusion / synthesis','thesis-slot');
+    cardDefs.push({id:buildSlotId(q.id,'conclusion')+'::card', qid:q.id, slotId:buildSlotId(q.id,'conclusion'), type:'conclusion', text:q.conclusion});
+    html += `</div>`;
+
+    col.innerHTML = html;
+    qcols.appendChild(col);
+  });
+
+  // shuffle cards
+  const shuffled = cardDefs.map(c=>({...c, rot:(Math.random()*6-3).toFixed(1)}));
+  for(let i=shuffled.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+  }
+
+  const pool = document.getElementById('pool');
+  pool.innerHTML='';
+  shuffled.forEach(c=>{
+    const div = document.createElement('div');
+    div.className='card';
+    div.dataset.id=c.id;
+    div.dataset.type=c.type;
+    div.dataset.correctSlot=c.slotId;
+    div.style.setProperty('--rot', c.rot+'deg');
+    div.setAttribute('data-tag', c.type);
+    div.textContent = c.text;
+    div.addEventListener('click', onCardClick);
+    pool.appendChild(div);
+  });
+
+  // wire slot clicks
+  document.querySelectorAll('.slot').forEach(s=>{
+    s.addEventListener('click', onSlotClick);
+  });
+
+  state = { selected:null, placements:{} };
+  updateScoreboard();
+}
+
+function slotHTML(id,label,extraClass){
+  return `<div class="slot ${extraClass||''}" data-slot="${id}"><span class="slot-label">${label}</span><span class="slot-content"></span></div>`;
+}
+
+function onCardClick(e){
+  const card = e.currentTarget;
+  if(card.classList.contains('used')) return;
+  document.querySelectorAll('.card.selected').forEach(c=>c.classList.remove('selected'));
+  card.classList.add('selected');
+  state.selected = card.dataset.id;
+}
+
+function onSlotClick(e){
+  const slot = e.currentTarget;
+  if(!state.selected) return;
+  if(slot.classList.contains('filled')) return; // occupied
+  const card = document.querySelector('.card[data-id="'+state.selected+'"]');
+  if(!card) return;
+  slot.classList.add('filled');
+  slot.querySelector('.slot-content').textContent = card.textContent;
+  slot.dataset.placedCard = card.dataset.id;
+  card.classList.add('used');
+  card.classList.remove('selected');
+  state.placements[card.dataset.id] = slot.dataset.slot;
+  state.selected = null;
+  updateScoreboard();
+}
+
+function updateScoreboard(){
+  const total = document.querySelectorAll('.slot').length;
+  const filled = document.querySelectorAll('.slot.filled').length;
+  document.getElementById('scoreboard').innerHTML = `<b>${filled} / ${total}</b>&nbsp; cards placed`;
+}
+
+function checkAnswers(){
+  document.querySelectorAll('.slot').forEach(slot=>{
+    slot.classList.remove('correct','incorrect');
+    if(!slot.classList.contains('filled')) return;
+    const cardId = slot.dataset.placedCard;
+    const card = document.querySelector('.card[data-id="'+cardId+'"]');
+    if(!card) return;
+    if(card.dataset.correctSlot === slot.dataset.slot){
+      slot.classList.add('correct');
+    } else {
+      slot.classList.add('incorrect');
+    }
+  });
+}
+
+document.getElementById('btnCheck').addEventListener('click', checkAnswers);
+document.getElementById('btnReset').addEventListener('click', render);
+document.getElementById('qpicks').addEventListener('change', (e)=>{
+  const checked = document.querySelectorAll('#qpicks input:checked');
+  if(checked.length===0){ e.target.checked = true; return; }
+  render();
+});
+
+document.getElementById('btnExemplar').addEventListener('click', ()=>{
+  document.getElementById('modalBackdrop').classList.add('open');
+});
+document.getElementById('modalClose').addEventListener('click', ()=>{
+  document.getElementById('modalBackdrop').classList.remove('open');
+});
+document.getElementById('modalBackdrop').addEventListener('click', (e)=>{
+  if(e.target.id==='modalBackdrop') e.target.classList.remove('open');
+});
+
+render();
+</script>
+</body>
+</html>
